@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "103116837946",
+    "project_id": "csm-chatbot-two",
+    "storage_bucket": "csm-chatbot-two.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:103116837946:android:cc102b762508c91c395103",
+        "android_client_info": {
+          "package_name": "com.dearsamiya.mychat"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "103116837946-gtf1hssoc668st1jerp93moctljm6f6j.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dearsamiya.mychat",
+            "certificate_hash": "3266a81221962a16fa0c2921cd7e4a304b3f12b0"
+          }
+        },
+        {
+          "client_id": "103116837946-hl14i5jm26uf86opss2fgpfjm53ns0s4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdDcqBYrRl9tHxshIxf9ygL8rRjZ6G1OE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "103116837946-hl14i5jm26uf86opss2fgpfjm53ns0s4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
