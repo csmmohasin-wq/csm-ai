@@ -1,0 +1,53 @@
+name: Android APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip project and place google-services.json
+        run: |
+          test -f csm-ai.zip || { echo "::error::csm-ai.zip is missing in the repo root"; exit 1; }
+          rm -rf build-src && mkdir build-src
+          unzip -q csm-ai.zip -d build-src
+          json=$(ls -t google-services*.json 2>/dev/null | head -n 1)
+          test -n "$json" || { echo "::error::google-services.json is missing in the repo root"; exit 1; }
+          grep -q '"client_type": *3' "$json" || { echo "::error::Enable Google sign-in, then download google-services.json again"; exit 1; }
+          grep -q '"client_type": *1' "$json" || { echo "::error::Add the SHA-1 in Firebase, then download google-services.json again"; exit 1; }
+          cp "$json" build-src/android-app/app/google-services.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build APK
+        working-directory: build-src/android-app
+        env:
+          WORKER_URL: ${{ secrets.WORKER_URL }}
+          WORKER_PASSWORD: ${{ secrets.WORKER_PASSWORD }}
+        run: gradle --no-daemon assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: csm-ai-apk
+          path: build-src/android-app/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
